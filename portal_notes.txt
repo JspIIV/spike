@@ -1,0 +1,5 @@
+Spike: Internet Court rulings on whether a transaction pushed a pool's price and put it back, and who paid out while it stood there.
+
+Anybody gives the court one transaction hash. GenLayer validators read every Uniswap V2 and V3 style pool it touched, where each stood just before it, and every token it moved, from two RPCs that must agree. A pool pushed 20% and put back inside the transaction is a spike; a party outside the trade that paid out a token while the price stood there, and ended short of it, is named as a payer. MANIPULATED, PUSHED or CLEAN, in integer arithmetic, with no model asked. Other contracts gate on paid_out(chain, tx, address): a cover pool paying the vault it insures, a DAO pausing a market.
+
+Live on Bradbury Phase 3 and proven with real attacks: Warp Finance and Cheese Bank, Arrakis and Float in 2026 (Uniswap V3), ElevateFi on Polygon, where the pool itself was drained (PUSHED), and ordinary swaps on Ethereum and Base. Ethereum, Polygon and Base.

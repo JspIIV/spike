@@ -1,0 +1,801 @@
+{
+  "transcript": [
+    "Spike, proven on GenLayer Bradbury with real transactions",
+    "  court 0x66a626D283c7333d6A3a17439b4E7faad5375E40 | asked by pchg 0xbdb591cddd787956a4fb17a8f4c325366525efd2 | every fact: two RPCs of the transaction's chain",
+    "\nrulings",
+    "  PASS  Warp Finance, Ethereum, 2020-12-17: MANIPULATED, wanted MANIPULATED | Pool 0xa478c2975ab1ea89e8196811f51a7b7ade33eb11 went +2005.94% from where it stood before the transaction and ended -2.62%: pushed and put back inside one transaction. While it stood there 0xae465fd39b519602ee28f062037f7b9c41fdc8cf paid out",
+    "  PASS  Cheese Bank, Ethereum, 2020-11-06: MANIPULATED, wanted MANIPULATED | Pool 0x534f2675ff7b4161e46277b5914d33a5cb8dcf32 went +2209546.65% from where it stood before the transaction and ended +151.58%: pushed and put back inside one transaction. While it stood there 0x5e181bdde2fa8af7265cb3124735e9a13779c021 pai",
+    "  PASS  an Arrakis G-UNI vault, Ethereum, 2026-08-23 (Uniswap V3): MANIPULATED, wanted MANIPULATED | Pool 0xb9c4a5522a2f8ba9e2ff7063df8c02ed443337a3 went -99.99% from where it stood before the transaction and ended -12.26%: pushed and put back inside one transaction. While it stood there 0x7c687f775a3b73bbab0e15832f24caab5d53bdde paid out ",
+    "  PASS  Float Protocol, Ethereum, 2026-08-31 (Uniswap V3): MANIPULATED, wanted MANIPULATED | Pool 0xe8c2030686fc3b0161ee1def0e8d01dfe4fac0ac went +5561.38% from where it stood before the transaction and ended +0.00%: pushed and put back inside one transaction. While it stood there 0x85cbed523459b7f6f81c11e710df969703a8a70c paid out",
+    "  PASS  ElevateFi, Polygon, 2026-05-19: the pool itself was drained: PUSHED, wanted PUSHED | Pool 0xaec86dc2a08cd7cf8d90ee71d0e4864f25ba497b went -99.90% from where it stood before the transaction and ended -19.50%: pushed and put back inside one transaction. Nobody outside the trade paid out while it stood there.",
+    "  PASS  an ordinary Uniswap V2 swap, Ethereum: CLEAN, wanted CLEAN | Read 2 pool(s); none was pushed 20% and put back within the transaction (the widest move was +0.19%).",
+    "  PASS  a trade routed through 14 pools, Ethereum: CLEAN, wanted CLEAN | Read 14 pool(s); none was pushed 20% and put back within the transaction (the widest move was -21.52%).",
+    "  PASS  a swap on Base that moved a thin pool 51% one way: a move, not a spike: CLEAN, wanted CLEAN | Read 3 pool(s); none was pushed 20% and put back within the transaction (the widest move was +51.66%).",
+    "\nno ruling where there is nothing to rule on",
+    "  PASS  a hash Ethereum never saw: nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "  PASS  a plain ETH transfer, which touches no pool: nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "  PASS  a chain the court does not read: nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "\nreads other contracts gate on",
+    "  PASS  manipulated() is true for Warp",
+    "  PASS  manipulated() is false for a PUSHED and a CLEAN ruling",
+    "  PASS  paid_out() names the Warp vault that paid while the price stood pushed | 0xae465fd39b519602ee28f062037f7b9c41fdc8cf paid 3917983816717 of 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "  PASS  paid_out() is false for the attacker who sent the transaction | 0xebc6bd6ac2c9ad4adf4ba57e9f709b8b9cf03c40",
+    "  PASS  every ruling carries the pools it read, their paths, and an evidence digest anyone can recompute",
+    "\na final ruling is never changed",
+    "  PASS  asking again leaves the ruling as it was",
+    "  PASS  the court lists exactly the eight rulings | CLEAN, CLEAN, CLEAN, PUSHED, MANIPULATED, MANIPULATED, MANIPULATED, MANIPULATED",
+    "\n18/18 checks passed"
+  ],
+  "checks": [
+    {
+      "label": "Warp Finance, Ethereum, 2020-12-17: MANIPULATED, wanted MANIPULATED",
+      "ok": true,
+      "detail": "Pool 0xa478c2975ab1ea89e8196811f51a7b7ade33eb11 went +2005.94% from where it stood before the transaction and ended -2.62%: pushed and put back inside one transaction. While it stood there 0xae465fd39b519602ee28f062037f7b9c41fdc8cf paid out"
+    },
+    {
+      "label": "Cheese Bank, Ethereum, 2020-11-06: MANIPULATED, wanted MANIPULATED",
+      "ok": true,
+      "detail": "Pool 0x534f2675ff7b4161e46277b5914d33a5cb8dcf32 went +2209546.65% from where it stood before the transaction and ended +151.58%: pushed and put back inside one transaction. While it stood there 0x5e181bdde2fa8af7265cb3124735e9a13779c021 pai"
+    },
+    {
+      "label": "an Arrakis G-UNI vault, Ethereum, 2026-08-23 (Uniswap V3): MANIPULATED, wanted MANIPULATED",
+      "ok": true,
+      "detail": "Pool 0xb9c4a5522a2f8ba9e2ff7063df8c02ed443337a3 went -99.99% from where it stood before the transaction and ended -12.26%: pushed and put back inside one transaction. While it stood there 0x7c687f775a3b73bbab0e15832f24caab5d53bdde paid out "
+    },
+    {
+      "label": "Float Protocol, Ethereum, 2026-08-31 (Uniswap V3): MANIPULATED, wanted MANIPULATED",
+      "ok": true,
+      "detail": "Pool 0xe8c2030686fc3b0161ee1def0e8d01dfe4fac0ac went +5561.38% from where it stood before the transaction and ended +0.00%: pushed and put back inside one transaction. While it stood there 0x85cbed523459b7f6f81c11e710df969703a8a70c paid out"
+    },
+    {
+      "label": "ElevateFi, Polygon, 2026-05-19: the pool itself was drained: PUSHED, wanted PUSHED",
+      "ok": true,
+      "detail": "Pool 0xaec86dc2a08cd7cf8d90ee71d0e4864f25ba497b went -99.90% from where it stood before the transaction and ended -19.50%: pushed and put back inside one transaction. Nobody outside the trade paid out while it stood there."
+    },
+    {
+      "label": "an ordinary Uniswap V2 swap, Ethereum: CLEAN, wanted CLEAN",
+      "ok": true,
+      "detail": "Read 2 pool(s); none was pushed 20% and put back within the transaction (the widest move was +0.19%)."
+    },
+    {
+      "label": "a trade routed through 14 pools, Ethereum: CLEAN, wanted CLEAN",
+      "ok": true,
+      "detail": "Read 14 pool(s); none was pushed 20% and put back within the transaction (the widest move was -21.52%)."
+    },
+    {
+      "label": "a swap on Base that moved a thin pool 51% one way: a move, not a spike: CLEAN, wanted CLEAN",
+      "ok": true,
+      "detail": "Read 3 pool(s); none was pushed 20% and put back within the transaction (the widest move was +51.66%)."
+    },
+    {
+      "label": "a hash Ethereum never saw: nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "a plain ETH transfer, which touches no pool: nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "a chain the court does not read: nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "manipulated() is true for Warp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "manipulated() is false for a PUSHED and a CLEAN ruling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "paid_out() names the Warp vault that paid while the price stood pushed",
+      "ok": true,
+      "detail": "0xae465fd39b519602ee28f062037f7b9c41fdc8cf paid 3917983816717 of 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+    },
+    {
+      "label": "paid_out() is false for the attacker who sent the transaction",
+      "ok": true,
+      "detail": "0xebc6bd6ac2c9ad4adf4ba57e9f709b8b9cf03c40"
+    },
+    {
+      "label": "every ruling carries the pools it read, their paths, and an evidence digest anyone can recompute",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "asking again leaves the ruling as it was",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "the court lists exactly the eight rulings",
+      "ok": true,
+      "detail": "CLEAN, CLEAN, CLEAN, PUSHED, MANIPULATED, MANIPULATED, MANIPULATED, MANIPULATED"
+    }
+  ],
+  "txs": [
+    {
+      "label": "rule WARP",
+      "hash": "0xdcfc02c5e9f31c6476d5b67a4e4ae946dc6104a837e3bcd896dfdf7f173992c9"
+    },
+    {
+      "label": "rule CHEESE",
+      "hash": "0xb2c5f2f8bc9c697777a7ff5b2154dfbe34e56a3ba63096015d60d28a1926ce29"
+    },
+    {
+      "label": "rule ARRAKIS",
+      "hash": "0x7bec5ea511670936c6c2344b71c37df1b4e13b1f1d6d009b260f0920c6be7a2e"
+    },
+    {
+      "label": "rule FLOAT",
+      "hash": "0x0298e114b2268675598a1f98da72053eebb193d2650bcce71a30814f909f1079"
+    },
+    {
+      "label": "rule ELEVATE",
+      "hash": "0x6f0135384e0eaeb97fdb45f4e8f5d115ce07bbd783d7f2365b5451c59b91c307"
+    },
+    {
+      "label": "rule SWAP",
+      "hash": "0xba6891c68e7b7c7c13dd23e7408f151a6afd8ea145fa943e1c2a6ca93bb79bd7"
+    },
+    {
+      "label": "rule ROUTED",
+      "hash": "0xb3f314f2ab90f7c156118d5f768574c27f0de6e8f345c81f10a6d4d99564ddbb"
+    },
+    {
+      "label": "rule BASE",
+      "hash": "0x3fb8ed3b5f8e3322715557c7d3de2f1f23587c268bbdd5210208997f41a41e86"
+    },
+    {
+      "label": "rule UNKNOWN",
+      "hash": "0x1cefb52d09ec8a076c091b3607b9c8a5e6210882bcc9e2f7e21780987285b2c4"
+    },
+    {
+      "label": "rule NO_POOL",
+      "hash": "0x7cbf51b749ceeda9cf8b91ab9ac3b85393ab83303ed3d36eda45e8b6aa8ca341"
+    },
+    {
+      "label": "rule OTHER_CHAIN",
+      "hash": "0x842666051af046a64a29ffe423197ee02c10183894a610ac00a25818f959cb72"
+    },
+    {
+      "label": "rule WARP again",
+      "hash": "0x820701c6cc374090709098620d4c963d44c309b608c8110036e86f3011c47761"
+    }
+  ],
+  "WARP": {
+    "hash": "0xdcfc02c5e9f31c6476d5b67a4e4ae946dc6104a837e3bcd896dfdf7f173992c9",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "block": 11473330,
+      "chain": 1,
+      "evidence": "fabd662bccd1797a676ca57a99a4b77926d1dbe0f58af557d83a67234d2d3cc0",
+      "from": "0xebc6bd6ac2c9ad4adf4ba57e9f709b8b9cf03c40",
+      "payers": [
+        {
+          "first_log": 112,
+          "net": "-3917983816717",
+          "paid": "3917983816717",
+          "payer": "0xae465fd39b519602ee28f062037f7b9c41fdc8cf",
+          "pool": "0xa478c2975ab1ea89e8196811f51a7b7ade33eb11",
+          "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "first_log": 117,
+          "net": "-3862646608579660094744528",
+          "paid": "3862646608579660094744528",
+          "payer": "0x6046c3ab74e6ce761d218b9117d5c63200f4b406",
+          "pool": "0xa478c2975ab1ea89e8196811f51a7b7ade33eb11",
+          "token": "0x6b175474e89094c44da98b954eedeac495271d0f"
+        }
+      ],
+      "pools": [
+        {
+          "back_bps": -262,
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            0,
+            200594,
+            -262
+          ],
+          "peak_bps": 200594,
+          "pool": "0xa478c2975ab1ea89e8196811f51a7b7ade33eb11",
+          "spiked": true,
+          "start_from": "state"
+        },
+        {
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            -1019
+          ],
+          "pool": "0x397ff1542f962076d0bfe58ea045ffa2d347aca0",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            -30
+          ],
+          "pool": "0x0d4a11d5eeaac28ec3f61d100daf4d40471f1852",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            30
+          ],
+          "pool": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            22
+          ],
+          "pool": "0xbb2b8038a1640196fbe3e38816f3e67cba72d940",
+          "spiked": false,
+          "start_from": "state"
+        }
+      ],
+      "to": "0xdf8bee861227ffc5eea819c332a1c170ae3dbacb",
+      "verdict": "MANIPULATED",
+      "why": "Pool 0xa478c2975ab1ea89e8196811f51a7b7ade33eb11 went +2005.94% from where it stood before the transaction and ended -2.62%: pushed and put back inside one transaction. While it stood there 0xae465fd39b519602ee28f062037f7b9c41fdc8cf paid out 3917983816717 units of token 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 and ended the transaction short of it (1 more payer(s) named).",
+      "tx": "0x8bb8dc5c7c830bac85fa48acad2505e9300a91c3ff239c9517d0cae33b595090",
+      "chain_name": "ethereum",
+      "ruled_at": 1796325551,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": [
+        "https://rpc.mevblocker.io",
+        "https://gateway.tenderly.co/public/mainnet"
+      ]
+    },
+    "final": true
+  },
+  "CHEESE": {
+    "hash": "0xb2c5f2f8bc9c697777a7ff5b2154dfbe34e56a3ba63096015d60d28a1926ce29",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "block": 11205648,
+      "chain": 1,
+      "evidence": "680622571ccaa08fdaf44df047321b3e9bef19433737daed4ed762bfa35a6c1f",
+      "from": "0x882d72aaae187f54e85c7a0cb19dfec5316cd9aa",
+      "payers": [
+        {
+          "first_log": 193,
+          "net": "-2068252649482",
+          "paid": "2068252649482",
+          "payer": "0x5e181bdde2fa8af7265cb3124735e9a13779c021",
+          "pool": "0x534f2675ff7b4161e46277b5914d33a5cb8dcf32",
+          "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "first_log": 197,
+          "net": "-1237995403809",
+          "paid": "1237995403809",
+          "payer": "0x4c2a8a820940003cfe4a16294b239c8c55f29695",
+          "pool": "0x534f2675ff7b4161e46277b5914d33a5cb8dcf32",
+          "token": "0xdac17f958d2ee523a2206206994597c13d831ec7"
+        },
+        {
+          "first_log": 201,
+          "net": "-87586864453785145669360",
+          "paid": "87586864453785145669360",
+          "payer": "0xa80e737ded94e8d2483ec8d2e52892d9eb94cf1f",
+          "pool": "0x534f2675ff7b4161e46277b5914d33a5cb8dcf32",
+          "token": "0x6b175474e89094c44da98b954eedeac495271d0f"
+        }
+      ],
+      "pools": [
+        {
+          "back_bps": 15158,
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            15009,
+            15009,
+            220954665,
+            15158
+          ],
+          "peak_bps": 220954665,
+          "pool": "0x534f2675ff7b4161e46277b5914d33a5cb8dcf32",
+          "spiked": true,
+          "start_from": "state"
+        },
+        {
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            -4
+          ],
+          "pool": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+          "spiked": false,
+          "start_from": "state"
+        }
+      ],
+      "to": "0x9e0259437804c7bf175421a451bc80611a0b93c3",
+      "verdict": "MANIPULATED",
+      "why": "Pool 0x534f2675ff7b4161e46277b5914d33a5cb8dcf32 went +2209546.65% from where it stood before the transaction and ended +151.58%: pushed and put back inside one transaction. While it stood there 0x5e181bdde2fa8af7265cb3124735e9a13779c021 paid out 2068252649482 units of token 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 and ended the transaction short of it (2 more payer(s) named).",
+      "tx": "0x600a869aa3a259158310a233b815ff67ca41eab8961a49918c2031297a02f1cc",
+      "chain_name": "ethereum",
+      "ruled_at": 1796325693,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": [
+        "https://rpc.mevblocker.io",
+        "https://gateway.tenderly.co/public/mainnet"
+      ]
+    },
+    "final": true
+  },
+  "ARRAKIS": {
+    "hash": "0x7bec5ea511670936c6c2344b71c37df1b4e13b1f1d6d009b260f0920c6be7a2e",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "block": 25817966,
+      "chain": 1,
+      "evidence": "9b2d1e4a57544a10ddbcb1db09f4dd53bbd4d9ede2254f3a2e5392a2ce954852",
+      "from": "0xa3b096e4df1247794599a37af8f5b8cb05d5eb44",
+      "payers": [
+        {
+          "first_log": 10,
+          "net": "-5489747165161744307",
+          "paid": "2501801962458884613923",
+          "payer": "0x7c687f775a3b73bbab0e15832f24caab5d53bdde",
+          "pool": "0xb9c4a5522a2f8ba9e2ff7063df8c02ed443337a3",
+          "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        }
+      ],
+      "pools": [
+        {
+          "back_bps": -1226,
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            -9999,
+            -9408,
+            -1226
+          ],
+          "peak_bps": -9999,
+          "pool": "0xb9c4a5522a2f8ba9e2ff7063df8c02ed443337a3",
+          "spiked": true,
+          "start_from": "state"
+        }
+      ],
+      "to": "0x028d9c17b1a097e7e115a6400203df86339baf4a",
+      "verdict": "MANIPULATED",
+      "why": "Pool 0xb9c4a5522a2f8ba9e2ff7063df8c02ed443337a3 went -99.99% from where it stood before the transaction and ended -12.26%: pushed and put back inside one transaction. While it stood there 0x7c687f775a3b73bbab0e15832f24caab5d53bdde paid out 2501801962458884613923 units of token 0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2 and ended the transaction short of it.",
+      "tx": "0x6ae3af4b2f25a56594de99cfb31369150dd9ac059c49efe04b9e3e0163dbc672",
+      "chain_name": "ethereum",
+      "ruled_at": 1796325859,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": [
+        "https://rpc.mevblocker.io",
+        "https://gateway.tenderly.co/public/mainnet"
+      ]
+    },
+    "final": true
+  },
+  "FLOAT": {
+    "hash": "0x0298e114b2268675598a1f98da72053eebb193d2650bcce71a30814f909f1079",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "block": 25874402,
+      "chain": 1,
+      "evidence": "be53883283327d8b5e0997bd6c2441f1165df8779dcf071a164531ffddcf7006",
+      "from": "0xaea29218262dc6b0904ca077f6527c49dfd426d9",
+      "payers": [
+        {
+          "first_log": 25,
+          "net": "-4990387316958552025631",
+          "paid": "402025943014325500001052",
+          "payer": "0x85cbed523459b7f6f81c11e710df969703a8a70c",
+          "pool": "0xe8c2030686fc3b0161ee1def0e8d01dfe4fac0ac",
+          "token": "0xb05097849bca421a3f51b249ba6cca4af4b97cb9"
+        },
+        {
+          "first_log": 26,
+          "net": "-1633973237151673981",
+          "paid": "201633973237151673981",
+          "payer": "0x85cbed523459b7f6f81c11e710df969703a8a70c",
+          "pool": "0xe8c2030686fc3b0161ee1def0e8d01dfe4fac0ac",
+          "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        },
+        {
+          "first_log": 49,
+          "net": "-31407864563149779210597",
+          "paid": "430319726827140243429841",
+          "payer": "0xc86b1e7fa86834cac1468937cdd53ba3ccbc1153",
+          "pool": "0xe8c2030686fc3b0161ee1def0e8d01dfe4fac0ac",
+          "token": "0xb05097849bca421a3f51b249ba6cca4af4b97cb9"
+        }
+      ],
+      "pools": [
+        {
+          "back_bps": 0,
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            -8408,
+            556138,
+            0
+          ],
+          "peak_bps": 556138,
+          "pool": "0xe8c2030686fc3b0161ee1def0e8d01dfe4fac0ac",
+          "spiked": true,
+          "start_from": "state"
+        },
+        {
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            -26,
+            -4095
+          ],
+          "pool": "0x481ddaf90c59d91f3e480e6793122e62612ca5a9",
+          "spiked": false,
+          "start_from": "state"
+        }
+      ],
+      "to": "0x05303c95ee7ff76daf1421b28e024635d7fe51ab",
+      "verdict": "MANIPULATED",
+      "why": "Pool 0xe8c2030686fc3b0161ee1def0e8d01dfe4fac0ac went +5561.38% from where it stood before the transaction and ended +0.00%: pushed and put back inside one transaction. While it stood there 0x85cbed523459b7f6f81c11e710df969703a8a70c paid out 402025943014325500001052 units of token 0xb05097849bca421a3f51b249ba6cca4af4b97cb9 and ended the transaction short of it (2 more payer(s) named).",
+      "tx": "0x3d7549db65344da2a41067e17791b17fac16ec6b8e5132e82e243f6541de5cff",
+      "chain_name": "ethereum",
+      "ruled_at": 1796325897,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": [
+        "https://rpc.mevblocker.io",
+        "https://gateway.tenderly.co/public/mainnet"
+      ]
+    },
+    "final": true
+  },
+  "ELEVATE": {
+    "hash": "0x6f0135384e0eaeb97fdb45f4e8f5d115ce07bbd783d7f2365b5451c59b91c307",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "block": 87132217,
+      "chain": 137,
+      "evidence": "d37d26da2d4b520cfe60713bcd56eaa351b5dad05474fc3bd7d7304bde03bcb1",
+      "from": "0x7abd3f84e28f49f8f3d64fa21981fa36e4fb37f0",
+      "payers": [],
+      "pools": [
+        {
+          "back_bps": -1950,
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            -9990,
+            -1950
+          ],
+          "peak_bps": -9990,
+          "pool": "0xaec86dc2a08cd7cf8d90ee71d0e4864f25ba497b",
+          "spiked": true,
+          "start_from": "state"
+        }
+      ],
+      "to": "0x7abd3f84e28f49f8f3d64fa21981fa36e4fb37f0",
+      "verdict": "PUSHED",
+      "why": "Pool 0xaec86dc2a08cd7cf8d90ee71d0e4864f25ba497b went -99.90% from where it stood before the transaction and ended -19.50%: pushed and put back inside one transaction. Nobody outside the trade paid out while it stood there.",
+      "tx": "0x2bd7213a764dd93d18dedeca7f4e0cf5c3cdce1739d79b53e41b72ec9efed87e",
+      "chain_name": "polygon",
+      "ruled_at": 1796326040,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": [
+        "https://gateway.tenderly.co/public/polygon",
+        "https://polygon.drpc.org"
+      ]
+    },
+    "final": true
+  },
+  "SWAP": {
+    "hash": "0xba6891c68e7b7c7c13dd23e7408f151a6afd8ea145fa943e1c2a6ca93bb79bd7",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "block": 26544285,
+      "chain": 1,
+      "evidence": "4a28dd4cf47b9886c7dab8c712584df9b69aa03e873fe595c4296b4f9424e3ab",
+      "from": "0xbb6bff8de85a0d2c332f1f66678aeab566666e47",
+      "pools": [
+        {
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            0
+          ],
+          "pool": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            19
+          ],
+          "pool": "0x3854612b93b140726167cca5418b01e832515d42",
+          "spiked": false,
+          "start_from": "state"
+        }
+      ],
+      "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+      "verdict": "CLEAN",
+      "why": "Read 2 pool(s); none was pushed 20% and put back within the transaction (the widest move was +0.19%).",
+      "tx": "0xc7b1f5d89a723c5292db6188706a1477cc81b0488850dc44ab1ac93fa05730ee",
+      "chain_name": "ethereum",
+      "ruled_at": 1796326090,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": [
+        "https://rpc.mevblocker.io",
+        "https://gateway.tenderly.co/public/mainnet"
+      ]
+    },
+    "final": true
+  },
+  "ROUTED": {
+    "hash": "0xb3f314f2ab90f7c156118d5f768574c27f0de6e8f345c81f10a6d4d99564ddbb",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "block": 26544284,
+      "chain": 1,
+      "evidence": "4c87931e2ca9b3d3e986c1301688b0820d2dd986406d2f3acea3d65d361db283",
+      "from": "0x484651ffacf3f43fc4861b4190b880a4e15f3db7",
+      "pools": [
+        {
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            -8
+          ],
+          "pool": "0xd661623947ef2ead12d577b47021c167d163b0c5",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            -22
+          ],
+          "pool": "0xe0554a476a092703abdb3ef35c80e0d76d32939f",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            -2152
+          ],
+          "pool": "0xac4b3dacb91461209ae9d41ec517c2b9cb1b7daf",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            6
+          ],
+          "pool": "0xba9abfdfb7c28e232d853d85c619e4248971aa31",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            1
+          ],
+          "pool": "0x56534741cd8b152df6d48adf7ac51f75169a83b2",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            -4
+          ],
+          "pool": "0xe6ff8b9a37b0fab776134636d9981aa778c4e718",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            7
+          ],
+          "pool": "0x11b815efb8f581194ae79006d24e0d814b7697f6",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            12
+          ],
+          "pool": "0xc7bbec68d12a0d1830360f8ec58fa599ba1b0e9b",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            -540
+          ],
+          "pool": "0xb011eeaab8bf0c6de75510128da95498e4b7e67f",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            -506
+          ],
+          "pool": "0xb27c7b131cf4915bec6c4bc1ce2f33f9ee434b9f",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            -8
+          ],
+          "pool": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            -12
+          ],
+          "pool": "0x1445f32d1a74872ba41f3d8cf4022e9996120b31",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            -387
+          ],
+          "pool": "0xfa7ea3c400115f67690e8b21bfec5da8c539a18d",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v2",
+          "moves_bps": [
+            0,
+            21
+          ],
+          "pool": "0x01dbaa18e86f65df04ce9f897d2cab22ef0c26cb",
+          "spiked": false,
+          "start_from": "state"
+        }
+      ],
+      "to": "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae",
+      "verdict": "CLEAN",
+      "why": "Read 14 pool(s); none was pushed 20% and put back within the transaction (the widest move was -21.52%).",
+      "tx": "0x53a5583c5a99015777994e6915e43c14d95a984c55f92b8f0b8738ae6f9c9c35",
+      "chain_name": "ethereum",
+      "ruled_at": 1796326116,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": [
+        "https://rpc.mevblocker.io",
+        "https://gateway.tenderly.co/public/mainnet"
+      ]
+    },
+    "final": true
+  },
+  "BASE": {
+    "hash": "0x3fb8ed3b5f8e3322715557c7d3de2f1f23587c268bbdd5210208997f41a41e86",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "block": 65624146,
+      "chain": 8453,
+      "evidence": "9a6f3f892f1a6ab770028426c4dde8119d06af0872728f7b148532e130eb8645",
+      "from": "0x501ef174b66883ba40f92e6fb24bfb49331d4d4c",
+      "pools": [
+        {
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            5166
+          ],
+          "pool": "0xfb6af9798f835c8ddc6877c5a0e9c27ed393d090",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            0
+          ],
+          "pool": "0xedc625b74537ee3a10874f53d170e9c17a906b9c",
+          "spiked": false,
+          "start_from": "state"
+        },
+        {
+          "kind": "v3",
+          "moves_bps": [
+            0,
+            0
+          ],
+          "pool": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+          "spiked": false,
+          "start_from": "state"
+        }
+      ],
+      "to": "0x5ff137d4b0fdcd49dca30c7cf57e578a026d2789",
+      "verdict": "CLEAN",
+      "why": "Read 3 pool(s); none was pushed 20% and put back within the transaction (the widest move was +51.66%).",
+      "tx": "0xedbc46cf3c71c3a34508892525b9da1c0a38ad951f6a71073e2e0bccc7e25223",
+      "chain_name": "base",
+      "ruled_at": 1796326275,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": [
+        "https://base.drpc.org",
+        "https://gateway.tenderly.co/public/base"
+      ]
+    },
+    "final": true
+  },
+  "UNKNOWN": {
+    "hash": "0x1cefb52d09ec8a076c091b3607b9c8a5e6210882bcc9e2f7e21780987285b2c4",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "exists": false
+    },
+    "final": true
+  },
+  "NO_POOL": {
+    "hash": "0x7cbf51b749ceeda9cf8b91ab9ac3b85393ab83303ed3d36eda45e8b6aa8ca341",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "exists": false
+    },
+    "final": true
+  },
+  "OTHER_CHAIN": {
+    "hash": "0x842666051af046a64a29ffe423197ee02c10183894a610ac00a25818f959cb72",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "exists": false
+    },
+    "final": true
+  },
+  "again": "0x820701c6cc374090709098620d4c963d44c309b608c8110036e86f3011c47761"
+}

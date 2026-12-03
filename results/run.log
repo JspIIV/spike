@@ -1,0 +1,30 @@
+Spike, proven on GenLayer Bradbury with real transactions
+  court 0x66a626D283c7333d6A3a17439b4E7faad5375E40 | asked by pchg 0xbdb591cddd787956a4fb17a8f4c325366525efd2 | every fact: two RPCs of the transaction's chain
+
+rulings
+  PASS  Warp Finance, Ethereum, 2020-12-17: MANIPULATED, wanted MANIPULATED | Pool 0xa478c2975ab1ea89e8196811f51a7b7ade33eb11 went +2005.94% from where it stood before the transaction and ended -2.62%: pushed and put back inside one transaction. While it stood there 0xae465fd39b519602ee28f062037f7b9c41fdc8cf paid out
+  PASS  Cheese Bank, Ethereum, 2020-11-06: MANIPULATED, wanted MANIPULATED | Pool 0x534f2675ff7b4161e46277b5914d33a5cb8dcf32 went +2209546.65% from where it stood before the transaction and ended +151.58%: pushed and put back inside one transaction. While it stood there 0x5e181bdde2fa8af7265cb3124735e9a13779c021 pai
+  PASS  an Arrakis G-UNI vault, Ethereum, 2026-08-23 (Uniswap V3): MANIPULATED, wanted MANIPULATED | Pool 0xb9c4a5522a2f8ba9e2ff7063df8c02ed443337a3 went -99.99% from where it stood before the transaction and ended -12.26%: pushed and put back inside one transaction. While it stood there 0x7c687f775a3b73bbab0e15832f24caab5d53bdde paid out 
+  PASS  Float Protocol, Ethereum, 2026-08-31 (Uniswap V3): MANIPULATED, wanted MANIPULATED | Pool 0xe8c2030686fc3b0161ee1def0e8d01dfe4fac0ac went +5561.38% from where it stood before the transaction and ended +0.00%: pushed and put back inside one transaction. While it stood there 0x85cbed523459b7f6f81c11e710df969703a8a70c paid out
+  PASS  ElevateFi, Polygon, 2026-05-19: the pool itself was drained: PUSHED, wanted PUSHED | Pool 0xaec86dc2a08cd7cf8d90ee71d0e4864f25ba497b went -99.90% from where it stood before the transaction and ended -19.50%: pushed and put back inside one transaction. Nobody outside the trade paid out while it stood there.
+  PASS  an ordinary Uniswap V2 swap, Ethereum: CLEAN, wanted CLEAN | Read 2 pool(s); none was pushed 20% and put back within the transaction (the widest move was +0.19%).
+  PASS  a trade routed through 14 pools, Ethereum: CLEAN, wanted CLEAN | Read 14 pool(s); none was pushed 20% and put back within the transaction (the widest move was -21.52%).
+  PASS  a swap on Base that moved a thin pool 51% one way: a move, not a spike: CLEAN, wanted CLEAN | Read 3 pool(s); none was pushed 20% and put back within the transaction (the widest move was +51.66%).
+
+no ruling where there is nothing to rule on
+  PASS  a hash Ethereum never saw: nothing stored | round ACCEPTED FINISHED_WITH_RETURN
+  PASS  a plain ETH transfer, which touches no pool: nothing stored | round ACCEPTED FINISHED_WITH_RETURN
+  PASS  a chain the court does not read: nothing stored | round ACCEPTED FINISHED_WITH_RETURN
+
+reads other contracts gate on
+  PASS  manipulated() is true for Warp
+  PASS  manipulated() is false for a PUSHED and a CLEAN ruling
+  PASS  paid_out() names the Warp vault that paid while the price stood pushed | 0xae465fd39b519602ee28f062037f7b9c41fdc8cf paid 3917983816717 of 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48
+  PASS  paid_out() is false for the attacker who sent the transaction | 0xebc6bd6ac2c9ad4adf4ba57e9f709b8b9cf03c40
+  PASS  every ruling carries the pools it read, their paths, and an evidence digest anyone can recompute
+
+a final ruling is never changed
+  PASS  asking again leaves the ruling as it was
+  PASS  the court lists exactly the eight rulings | CLEAN, CLEAN, CLEAN, PUSHED, MANIPULATED, MANIPULATED, MANIPULATED, MANIPULATED
+
+18/18 checks passed

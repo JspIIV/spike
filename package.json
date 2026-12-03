@@ -1,0 +1,17 @@
+{
+  "name": "spike",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Spike: Internet Court rulings on whether a pool's price was pushed and put back inside one transaction, and who paid out while it stood there. MANIPULATED, PUSHED or CLEAN, read from two RPCs, no model",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/JspIIV/spike.git" },
+  "scripts": {
+    "test": "python tests/spike_rules.py",
+    "test:live": "python tests/spike_rules.py --live"
+  },
+  "dependencies": {
+    "ethers": "^6.17.0",
+    "genlayer-js": "^2.1.0"
+  }
+}

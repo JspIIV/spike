@@ -1,0 +1,13 @@
+{
+  "network": "genlayer testnet bradbury phase 3",
+  "address": "0x66a626D283c7333d6A3a17439b4E7faad5375E40",
+  "tx": "0x96d7aa21889f270b368bdf4edcdab948b0690803893ed35a4eb0dee72b842355",
+  "deployer": "0xBdB591cDdd787956a4fB17a8f4C325366525EfD2",
+  "deployed_at": "2026-12-03T19:19:03.203Z",
+  "explorer": "https://scan.bradbury.genlayer.com/address/0x66a626D283c7333d6A3a17439b4E7faad5375E40",
+  "previous": {
+    "address": "0xbC30135Ce668455f1CDb903B01e46Bb6c7Dd0E4F",
+    "tx": "0x44e63699e390273a1c0c1204102776083db3d32e0973ee63fb20843d4897576a",
+    "why_replaced": "It read each pool's start with separate eth_calls, three to a request. A trade through 14 pools sent about seven requests to each RPC, Tenderly's public gateway answered 429 (too many requests), and four rounds on that trade ended UNREADABLE with nothing stored. The court now reads every pool's start in one Multicall3 call where Multicall3 existed at that block, falling back to calls of three before it. Its proof run is kept in results/first_deploy/."
+  }
+}
